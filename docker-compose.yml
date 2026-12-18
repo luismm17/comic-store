@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: comicstore-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: comicstore
+      POSTGRES_PASSWORD: comicstore
+      POSTGRES_DB: comicstore
+    ports:
+      - "5432:5432"
+    volumes:
+      - comicstore-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U comicstore -d comicstore"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  comicstore-pgdata:

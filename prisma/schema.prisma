@@ -1,0 +1,12 @@
+// Schema da ComicStore.
+// Os modelos são criados na Fase 2. Por agora só configuramos
+// o gerador do cliente e a ligação à base de dados.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
